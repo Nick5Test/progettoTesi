@@ -12,7 +12,7 @@ public class PostgresSingleton {
     @Getter
     private Connection connection;
 
-    private final String URL = "jdbc:postgresql://127.0.0.1:5432/testdb";
+    private final String URL = "jdbc:postgresql://localhost:5433/testdb";
     private final String USER = "admin";
     private final String PASSWORD = "password";
 

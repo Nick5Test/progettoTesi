@@ -14,7 +14,7 @@ public class MongoSingleton {
     @Getter
     private MongoDatabase database;
 
-    private final String CONNECTION_STRING = "mongodb://admin:password@127.0.0.1:27017/";
+    private final String CONNECTION_STRING = "mongodb://admin:password@localhost:27017/";
     private final String DB_NAME = "testdb";
 
     private MongoSingleton() {

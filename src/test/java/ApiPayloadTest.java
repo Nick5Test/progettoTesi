@@ -3,7 +3,6 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import service.TestAutomationService;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -11,7 +10,7 @@ import java.io.IOException;
 public class ApiPayloadTest {
 
     private static String rawJsonResponse;
-    private static TestAutomationService service;
+    private static service.TestAutomationService service;
 
     @BeforeAll
     public static void setup() {
@@ -43,7 +42,7 @@ public class ApiPayloadTest {
     }
 
     @Test
-    public void testSaveToCsv() {
+    public void test1_SaveToCsv() {
         System.out.println("--- TEST CSV AVVIATO ---");
         long startTime = System.currentTimeMillis();
 
@@ -58,17 +57,17 @@ public class ApiPayloadTest {
         System.out.println("⏱️ Tempo di scrittura CSV: " + (endTime - startTime) + " ms\n");
     }
 
-    @org.testng.annotations.Test
-    public void testSaveToPolyglot() {
+    @Test
+    public void test2_SaveToPolyglot() {
         System.out.println("--- TEST POLYGLOT AVVIATO ---");
         long startTime = System.currentTimeMillis();
 
         service.processTestResult(
-                "API_ProductsList_Test", // Nome del test
-                "PASS",                  // Status
-                150.0,                   // Durata (simulata)
-                "GET /api/productsList", // Request
-                rawJsonResponse,         // La response gigante!
+                "API_ProductsList_Test",
+                "PASS",
+                150.0,
+                "GET /api/productsList",
+                rawJsonResponse,
                 null,
                 null
         );
