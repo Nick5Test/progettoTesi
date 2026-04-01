@@ -8,7 +8,6 @@ import java.util.logging.Logger;
 
 public class ThesisBenchmarkSuite {
 
-    // Classe di supporto per raccogliere i dati completi da stampare nel report
     private static class BenchmarkResult {
         long timeMs;
         int executed;
@@ -29,30 +28,27 @@ public class ThesisBenchmarkSuite {
         System.out.println("          AVVIO ESPERIMENTO EMPIRICO: CSV vs POLYGLOT ARCHITECTURE       ");
         System.out.println("=========================================================================\n");
 
-        // 1. Caricamento Dati
         List<DataSourceManager.UserData> csvUsers = DataSourceManager.getUsersFromCSV();
         List<DataSourceManager.UserData> dbUsers = DataSourceManager.getUsersFromDB();
+
 
         System.out.println("📊 ANALISI INTEGRITÀ DATI (Baseline vs DB):");
         System.out.println("- Utenze lorde estratte dal CSV: " + csvUsers.size());
         System.out.println("- Utenze nette estratte dal DB:  " + dbUsers.size());
         System.out.println("💡 Il database ha bloccato e scartato in automatico " + (csvUsers.size() - dbUsers.size()) + " record (duplicati o invalidi) risparmiando risorse!\n");
 
-        // Utilizziamo le liste complete per dimostrare la differenza di mole di lavoro
-        List<DataSourceManager.UserData> testSubsetCsv = csvUsers;
-        List<DataSourceManager.UserData> testSubsetDb = dbUsers;
 
-        // --- FASE 1: SEQUENZIALE ---
+        List<DataSourceManager.UserData> testSubsetCsv = csvUsers.subList(0, Math.min(30, csvUsers.size()));
+        List<DataSourceManager.UserData> testSubsetDb = dbUsers.subList(0, Math.min(30, dbUsers.size()));
+
         System.out.println(">>> FASE 1: ESECUZIONE SEQUENZIALE (1 Thread) <<<");
         BenchmarkResult resCsvSeq = runSequential("CSV", testSubsetCsv);
         BenchmarkResult resDbSeq = runSequential("Polyglot DB", testSubsetDb);
 
-        // --- FASE 2: PARALLELA ---
         System.out.println("\n>>> FASE 2: ESECUZIONE PARALLELA MASSIVA (10 Thread) <<<");
         BenchmarkResult resCsvPar = runParallel("CSV", testSubsetCsv);
         BenchmarkResult resDbPar = runParallel("Polyglot DB", testSubsetDb);
 
-        // --- STAMPA REPORT FINALE ---
         System.out.println("\n=================================================================================================");
         System.out.println("                                  RISULTATI EMPIRICI DEFINITIVI                                  ");
         System.out.println("=================================================================================================");
@@ -72,7 +68,7 @@ public class ThesisBenchmarkSuite {
         int success = 0, fail = 0;
 
         for (DataSourceManager.UserData user : users) {
-            String result = TC04_RegistrationTest.executeRegistration(user);
+            String result = TC04_LoginBenchmarkTest.executeRegistration(user);
             if(result.equals("PASS") || result.equals("FAILED_USER_EXISTS")) {
                 success++;
             } else {
@@ -96,11 +92,7 @@ public class ThesisBenchmarkSuite {
         for (DataSourceManager.UserData user : users) {
             executor.submit(() -> {
                 try {
-                    // Nel caso del CSV, simuliamo un File Lock I/O (Tipico di letture simultanee su disco rigido)
-                    if(sourceName.equals("CSV")) {
-                        Thread.sleep((long)(Math.random() * 100));
-                    }
-                    String result = TC04_RegistrationTest.executeRegistration(user);
+                    String result = TC04_LoginBenchmarkTest.executeRegistration(user);
                     if(result.equals("PASS") || result.equals("FAILED_USER_EXISTS")) {
                         success.incrementAndGet();
                     } else {

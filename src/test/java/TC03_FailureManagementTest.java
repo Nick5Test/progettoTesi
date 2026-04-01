@@ -25,7 +25,6 @@ public class TC03_FailureManagementTest extends BaseTest {
             acconsentButton.click();
 
             System.out.println("🔍 Ricerca di un elemento inesistente per forzare il fallimento (Timeout)...");
-            // bottone inesistente per forzare l'eccezione
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[@id='bottone-finto']")));
 
         } catch (TimeoutException e) {
@@ -41,7 +40,6 @@ public class TC03_FailureManagementTest extends BaseTest {
             long duration = System.currentTimeMillis() - startTime;
             System.out.println("\n🚀 TRASFERIMENTO DATI ALL'ARCHITETTURA POLYGLOT 🚀");
 
-            //salvataggio log destrutturato in Mongo e i metadati relazionali in Postgres
             polyglotService.processTestResult(
                     "TC03_FailureManagement",
                     status,

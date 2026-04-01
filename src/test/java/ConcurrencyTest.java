@@ -67,7 +67,6 @@ public class ConcurrencyTest {
             System.err.println("Eccezione: " + e.toString());
             System.err.println("Analisi: Il test Automation Exercise è fallito NON per un bug del sito, ma perché il CSV ha fornito un dato inconsistente (assenza di vincoli NOT NULL).");
 
-            // Facciamo fallire esplicitamente il test JUnit per dimostrare il Falso Positivo
             fail("Test fallito a causa di Data Integrity nel CSV: " + e.getMessage());
         } finally {
             if (driver != null) {
